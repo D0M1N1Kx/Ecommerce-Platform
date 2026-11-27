@@ -1,5 +1,6 @@
 @page "/"
 @using Ecommerce.Blazor.Client.Components
+@using Ecommerce.Blazor.Client.Components.HeroBanner
 @using Ecommerce.Blazor.Client.Features.Category
 @using Ecommerce.Blazor.Client.Features.Product
 @inject CategoryState CategoryState
@@ -8,6 +9,10 @@
 <PageTitle>Home</PageTitle>
 
 <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col gap-8">
+    <section>
+        <HeroBanner Slides="@heroSlides" />
+    </section>
+
     @if (CategoryState.Categories.Count > 0)
     {
         <section>
@@ -76,6 +81,31 @@
 @code {
     private bool isLoadingProducts = true;
     private string? productsError;
+
+    private readonly List<HeroSlide> heroSlides =
+    [
+        new()
+        {
+            Title = "Discover something new.",
+            Description = "High quality products, better prices, for your everyday life.",
+            Link = "/products",
+            ImgUrl = "https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1400&q=80"
+        },
+        new()
+        {
+            Title = "Upgrade your daily setup.",
+            Description = "Explore laptops, wireless headphones, and accessories built for performance.",
+            Link = "/products?search=laptop",
+            ImgUrl = "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1400&q=80"
+        },
+        new()
+        {
+            Title = "Fresh arrivals & deals.",
+            Description = "Find top picks across electronics, fashion, and home essentials.",
+            Link = "/products",
+            ImgUrl = "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1400&q=80"
+        }
+    ];
 
     protected override async Task OnInitializedAsync()
     {
