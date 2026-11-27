@@ -9,63 +9,63 @@
     <div class="relative w-full rounded-2xl overflow-hidden shadow-sm bg-slate-900 select-none"
          @ontouchstart="HandleTouchStart"
          @ontouchend="HandleTouchEnd">
-        <div class="flex w-full transition-transform duration-500 ease-out"
-             style="transform: translateX(-@(currentIndex * 100)%);">
-            @foreach (var slide in slides)
-            {
-                <div @key="slide"
-                     style="min-width: 100%; width: 100%;"
-                     class="shrink-0 relative min-h-[220px] sm:min-h-[300px] lg:min-h-[360px] flex items-center">
-                    @if (!string.IsNullOrWhiteSpace(slide.ImgUrl))
+        @for (var i = 0; i < slides.Count; i++)
+        {
+            var slide = slides[i];
+            var isCurrent = i == currentIndex;
+
+            <div @key="i"
+                 class="@(isCurrent ? "flex" : "hidden") w-full relative min-h-[220px] sm:min-h-[300px] lg:min-h-[360px] items-center">
+                @if (!string.IsNullOrWhiteSpace(slide.ImgUrl))
+                {
+                    <img src="@slide.ImgUrl"
+                         alt="@slide.Title"
+                         class="absolute inset-0 w-full h-full object-cover" />
+                }
+
+                <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/15 sm:from-black/80 sm:via-black/45 sm:to-transparent"></div>
+
+                <div class="relative z-10 w-full max-w-xl px-12 py-8 pb-12 sm:px-14 lg:px-16 sm:py-12 sm:pb-14 flex flex-col items-start gap-2.5 sm:gap-3.5">
+                    @if (!string.IsNullOrWhiteSpace(slide.Title))
                     {
-                        <img src="@slide.ImgUrl"
-                             alt="@slide.Title"
-                             class="absolute inset-0 w-full h-full object-cover" />
+                        <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-bold text-white leading-tight tracking-tight">
+                            @slide.Title
+                        </h1>
                     }
 
-                    <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/15 sm:from-black/80 sm:via-black/45 sm:to-transparent"></div>
+                    @if (!string.IsNullOrWhiteSpace(slide.Description))
+                    {
+                        <p class="text-xs sm:text-base text-gray-200 max-w-md leading-relaxed line-clamp-2 sm:line-clamp-3">
+                            @slide.Description
+                        </p>
+                    }
 
-                    <div class="relative z-10 w-full max-w-xl px-12 py-8 pb-12 sm:px-14 lg:px-16 sm:py-12 sm:pb-14 flex flex-col items-start gap-2.5 sm:gap-3.5">
-                        @if (!string.IsNullOrWhiteSpace(slide.Title))
-                        {
-                            <h1 class="text-2xl sm:text-4xl lg:text-[42px] font-bold text-white leading-tight tracking-tight">
-                                @slide.Title
-                            </h1>
-                        }
-
-                        @if (!string.IsNullOrWhiteSpace(slide.Description))
-                        {
-                            <p class="text-xs sm:text-base text-gray-200 max-w-md leading-relaxed line-clamp-2 sm:line-clamp-3">
-                                @slide.Description
-                            </p>
-                        }
-
-                        @if (!string.IsNullOrWhiteSpace(slide.Link))
-                        {
-                            <a href="@slide.Link"
-                               class="mt-1.5 sm:mt-2 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 sm:px-5 sm:py-2.5 rounded-full sm:rounded-xl shadow-md transition-colors">
-                                <span>@(string.IsNullOrWhiteSpace(slide.ButtonText) ? "Shop now" : slide.ButtonText)</span>
-                                <svg xmlns="http://www.w3.org/2000/svg"
-                                     viewBox="0 0 20 20"
-                                     fill="currentColor"
-                                     class="w-4 h-4">
-                                    <path fill-rule="evenodd"
-                                          d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z"
-                                          clip-rule="evenodd" />
-                                </svg>
-                            </a>
-                        }
-                    </div>
+                    @if (!string.IsNullOrWhiteSpace(slide.Link))
+                    {
+                        <a href="@slide.Link"
+                           class="mt-1.5 sm:mt-2 inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 sm:px-5 sm:py-2.5 rounded-full sm:rounded-xl shadow-md transition-colors">
+                            <span>@(string.IsNullOrWhiteSpace(slide.ButtonText) ? "Shop now" : slide.ButtonText)</span>
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 viewBox="0 0 20 20"
+                                 fill="currentColor"
+                                 class="w-4 h-4">
+                                <path fill-rule="evenodd"
+                                      d="M3 10a.75.75 0 0 1 .75-.75h10.638L10.23 5.29a.75.75 0 1 1 1.04-1.08l5.5 5.25a.75.75 0 0 1 0 1.08l-5.5 5.25a.75.75 0 1 1-1.04-1.08l4.158-3.96H3.75A.75.75 0 0 1 3 10Z"
+                                      clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    }
                 </div>
-            }
-        </div>
+            </div>
+        }
 
         @if (slides.Count > 1)
         {
             <button type="button"
                     aria-label="Previous slide"
                     @onclick="PreviousSlide"
-                    class="flex absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/30 hover:bg-black/55 text-white/90 hover:text-white backdrop-blur-sm items-center justify-center transition-all cursor-pointer">
+                    @onclick:stopPropagation="true"
+                    class="flex absolute left-2 sm:left-3 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/35 hover:bg-black/60 text-white/90 hover:text-white backdrop-blur-sm items-center justify-center transition-all cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg"
                      viewBox="0 0 20 20"
                      fill="currentColor"
@@ -79,7 +79,8 @@
             <button type="button"
                     aria-label="Next slide"
                     @onclick="NextSlide"
-                    class="flex absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/30 hover:bg-black/55 text-white/90 hover:text-white backdrop-blur-sm items-center justify-center transition-all cursor-pointer">
+                    @onclick:stopPropagation="true"
+                    class="flex absolute right-2 sm:right-3 top-1/2 -translate-y-1/2 z-30 w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-black/35 hover:bg-black/60 text-white/90 hover:text-white backdrop-blur-sm items-center justify-center transition-all cursor-pointer">
                 <svg xmlns="http://www.w3.org/2000/svg"
                      viewBox="0 0 20 20"
                      fill="currentColor"
@@ -98,7 +99,8 @@
                     <button type="button"
                             aria-label="Go to slide @(index + 1)"
                             @onclick="() => GoToSlide(index)"
-                            class="p-1 cursor-pointer focus:outline-none">
+                            @onclick:stopPropagation="true"
+                            class="p-1.5 cursor-pointer focus:outline-none">
                         <span class="block h-2 rounded-full transition-all duration-300 @(isActive ? "w-5 bg-white" : "w-2 bg-white/50 hover:bg-white/80")"></span>
                     </button>
                 }
@@ -119,7 +121,7 @@
     [Parameter] public string Link { get; set; } = string.Empty;
     [Parameter] public string ImgUrl { get; set; } = string.Empty;
     [Parameter] public string ButtonText { get; set; } = "Shop now";
-    [Parameter] public bool AutoPlay { get; set; } = true;
+    [Parameter] public bool AutoPlay { get; set; } = false;
     [Parameter] public int AutoPlayIntervalMs { get; set; } = 6000;
 
     private IReadOnlyList<HeroSlide> EffectiveSlides =>
@@ -158,7 +160,6 @@
 
         currentIndex = (currentIndex - 1 + count) % count;
         RestartAutoPlay();
-        StateHasChanged();
     }
 
     private void NextSlide()
@@ -168,7 +169,6 @@
 
         currentIndex = (currentIndex + 1) % count;
         RestartAutoPlay();
-        StateHasChanged();
     }
 
     private void GoToSlide(int index)
@@ -178,7 +178,6 @@
 
         currentIndex = index;
         RestartAutoPlay();
-        StateHasChanged();
     }
 
     private void HandleTouchStart(TouchEventArgs e)
