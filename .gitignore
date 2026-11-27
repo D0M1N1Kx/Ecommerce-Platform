@@ -12,3 +12,5 @@ bin/
 .agent/
 
 **/images
+# VS Code C# Dev Tools - Auto-generated runners
+.vscodecsdt/Runners/
